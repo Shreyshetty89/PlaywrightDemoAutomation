@@ -1,0 +1,15 @@
+const{test,expect}=require('@playwright/test')
+test.use({viewport:{width:1500, height:1000}})
+test('VerifyErrormessage', async function({page}){
+
+    await page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login")
+    console.log(await page.viewportSize().width)
+    console.log(await page.viewportSize().height)
+    await page.getByPlaceholder('Username').fill("admin", {delay:200})
+    await page.getByPlaceholder('Password').fill("Admin123", {delay:100})
+    await page.locator("//button[@type='submit']").click()
+    const errormsg = await page.locator("//p[contains(.,'Invalid credentials')]").textContent()
+    console.log("Error message displayed is "+errormsg)
+    expect (errormsg.includes("Invalid")).toBeTruthy()
+    //expect (errormsg === "Invalid Credentials").toBeTruthy()
+})
